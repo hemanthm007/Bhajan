@@ -5,218 +5,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bhajan Sandhya • Hindi · Kannada · English</title>
+  <link rel="stylesheet" href="./style.css">
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --muted: #334155;
-      --text: #e5e7eb;
-      --accent: #22c55e;
-      --accent2: #38bdf8
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    html,
-    body,
-    #root {
-      height: 100%
-    }
-
-    body {
-      margin: 0;
-      background: linear-gradient(180deg, #0b1221, #0f172a 40%, #0b1221);
-      color: var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif
-    }
-
-    a {
-      color: inherit
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(2, 6, 23, .7);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #1f2937
-    }
-
-    .brand {
-      display: flex;
-      gap: 12px;
-      align-items: center
-    }
-
-    .brand .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent)
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap
-    }
-
-    .tab {
-      padding: 8px 12px;
-      border: 1px solid #1f2937;
-      border-radius: 999px;
-      background: #0b1221;
-      cursor: pointer;
-      transition: .2s
-    }
-
-    .tab.active {
-      background: var(--accent);
-      color: #052e16;
-      border-color: transparent
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 16px;
-      margin-top: 16px
-    }
-
-    @media (max-width: 900px) {
-      .layout {
-        grid-template-columns: 1fr
-      }
-
-      .toc {
-        position: relative;
-        top: auto
-      }
-    }
-
-    .card {
-      background: linear-gradient(180deg, #0b1221, #0f172a);
-      border: 1px solid #1f2937;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
-      overflow: hidden
-    }
-
-    .section-title {
-      font-size: 14px;
-      letter-spacing: .08em;
-      color: #a3a3a3;
-      text-transform: uppercase;
-      margin: 0 0 8px 0
-    }
-
-    .toc {
-      position: sticky;
-      top: 84px;
-      height: calc(100vh - 100px);
-      overflow: auto;
-      padding: 12px
-    }
-
-    .toc a {
-      display: block;
-      padding: 6px 8px;
-      border-radius: 8px;
-      color: #cbd5e1;
-      text-decoration: none
-    }
-
-    .toc a:hover {
-      background: #0b2531;
-      color: #e2e8f0
-    }
-
-    .pdfStage {
-      padding: 12px
-    }
-
-    .pageCanvas {
-      display: block;
-      margin: 8px auto;
-      border-radius: 12px;
-      border: 1px solid #1f2937;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
-      background: #0a0f1c
-    }
-
-    .topbar {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px
-    }
-
-    .search {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      background: #0b1221;
-      border: 1px solid #1f2937;
-      border-radius: 999px;
-      padding: 6px 10px
-    }
-
-    .search input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #e5e7eb;
-      width: 180px
-    }
-
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap
-    }
-
-    .btn {
-      padding: 8px 12px;
-      border: 1px solid #1f2937;
-      border-radius: 10px;
-      background: #0b1221;
-      cursor: pointer
-    }
-
-    .btn:hover {
-      border-color: #334155
-    }
-
-    .btn.primary {
-      background: var(--accent2);
-      color: #041017;
-      border-color: transparent
-    }
-
-    footer {
-      padding: 24px 0;
-      color: #94a3b8;
-      text-align: center
-    }
-
-    .hint {
-      font-size: 12px;
-      color: #9ca3af
-    }
-  </style>
 </head>
 
 <body>
@@ -230,9 +21,9 @@
     const e = React.createElement;
     const { useState, useEffect, useRef } = React;
     const LANGS = [
-      { key: 'english', label: 'English', file: 'english.pdf' },
-      { key: 'hindi', label: 'Hindi', file: 'hindi.pdf' },
-      { key: 'kannada', label: 'Kannada', file: 'kannada.pdf' }
+      { key: 'english', label: 'English', file: './english.pdf' },
+      { key: 'hindi', label: 'Hindi', file: './hindi.pdf' },
+      { key: 'kannada', label: 'Kannada', file: './kannada.pdf' }
     ];
 
     function usePdf(pdfPath) {
@@ -242,15 +33,13 @@
       useEffect(() => {
         let mounted = true;
         setLoading(true);
-        const CMAP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/';
-        const CMAP_PACKED = true;
-        pdfjsLib.getDocument({ url: pdfPath, cMapUrl: CMAP_URL, cMapPacked: CMAP_PACKED }).promise.then(async d => {
+        pdfjsLib.getDocument(pdfPath).promise.then(async d => {
           if (!mounted) return;
           setDoc(d);
           try {
             const ol = await d.getOutline();
             setOutline(ol || []);
-          } catch (err) { console.warn('No outline', err); setOutline([]); }
+          } catch (err) { setOutline([]); }
           setLoading(false);
         });
         return () => { mounted = false; };
@@ -261,13 +50,12 @@
     function App() {
       const [lang, setLang] = useState(LANGS[0]);
       const [scale, setScale] = useState(1.2);
-      const [renderedPages, setRenderedPages] = useState({});
       const stageRef = useRef(null);
       const { doc, outline, loading } = usePdf(lang.file);
 
       useEffect(() => {
         if (!doc) return;
-        setRenderedPages({});
+        stageRef.current.innerHTML = '';
         (async () => {
           const count = doc.numPages;
           for (let n = 1; n <= count; n++) {
@@ -280,26 +68,13 @@
             const ctx = canvas.getContext('2d');
             stageRef.current.appendChild(canvas);
             await page.render({ canvasContext: ctx, viewport }).promise;
-            setRenderedPages(prev => ({ ...prev, [n]: canvas }));
           }
         })();
       }, [doc, scale]);
 
-      useEffect(() => {
-        if (stageRef.current) {
-          stageRef.current.innerHTML = '';
-        }
-      }, [lang]);
-
       const scrollToDest = async (item) => {
-        function findFirstDest(it) {
-          if (!it) return null;
-          if (it.dest) return it.dest;
-          if (it.items && it.items.length) return findFirstDest(it.items[0]);
-          return null;
-        }
-        let dest = item.dest || findFirstDest(item);
-        if (!dest) { return; }
+        let dest = item.dest || (item.items?.length && item.items[0].dest);
+        if (!dest) return;
         try {
           const destObj = await doc.getDestination(dest);
           const [ref] = destObj;
@@ -307,12 +82,8 @@
           const canvas = stageRef.current.querySelectorAll('.pageCanvas')[pageIndex];
           if (canvas) {
             canvas.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            stageRef.current.scrollTo({ top: 0, behavior: 'smooth' });
           }
-        } catch (err) {
-          console.warn('dest error', err);
-        }
+        } catch { }
       };
 
       const downloadCurrent = () => {
@@ -327,7 +98,7 @@
           e('div', { className: 'topbar container' },
             e('div', { className: 'brand' },
               e('div', { className: 'dot' }),
-              e('div', null, e('strong', null, 'Bhajan Sandhya'), ' • ', e('span', { className: 'hint' }, 'Hindi · Kannada · English'))
+              e('div', null, e('strong', null, 'Bhajan Sandhya'), ' ', e('span', { className: 'hint' }))
             ),
             e('div', { className: 'controls' },
               e('div', { className: 'tabs' },
@@ -335,19 +106,32 @@
                   key: l.key, className: 'tab' + (l.key === lang.key ? ' active' : ''), onClick: () => setLang(l)
                 }, l.label))
               ),
-              e('button', { className: 'btn', onClick: () => setScale(s => Math.max(0.6, +(s - 0.1).toFixed(2))) }, '– Zoom'),
-              e('button', { className: 'btn', onClick: () => setScale(s => Math.min(2.0, +(s + 0.1).toFixed(2))) }, '+ Zoom'),
-              e('button', { className: 'btn primary', onClick: downloadCurrent }, 'Download PDF')
+              // e('button', { className: 'btn', onClick: () => setScale(s => Math.max(0.6, +(s - 0.1).toFixed(2))) }, '– Zoom'),
+              // e('button', { className: 'btn', onClick: () => setScale(s => Math.min(2.0, +(s + 0.1).toFixed(2))) }, '+ Zoom'),
+              e('button', { className: 'btn primary', onClick: downloadCurrent }, 'Download PDF'),
+              e('label', { className: 'switch' },
+                e('input', {
+                  type: 'checkbox',
+                  onChange: (ev) => {
+                    if (ev.target.checked) {
+                      document.body.classList.add('light');
+                    } else {
+                      document.body.classList.remove('light');
+                    }
+                  }
+                }),
+                e('span', { className: 'slider' })
+              ),
             )
           )
         ),
         e('div', { className: 'layout' },
           e('aside', { className: 'card toc' },
-            e('p', { className: 'section-title' }, 'Contents'),
-            outline && outline.length ?
-              outline.map((it, idx) => e(OutlineItem, { key: idx, item: it, onJump: () => scrollToDest(it) }))
-              : e('div', { className: 'hint' }, 'No contents detected in this PDF. You can still scroll pages below.')
-          ),
+              e('p', { className: 'section-title' }, 'Contents'),
+              outline && outline.length ?
+                outline.map((it, idx) => e(OutlineItem, { key: idx, item: it, onJump: () => scrollToDest(it) }))
+                : e('div', { className: 'hint' }, 'No contents detected in this PDF.')
+            ),
           e('main', { className: 'card pdfStage', ref: stageRef },
             loading ? e('div', { style: { padding: '16px' } }, 'Loading ', lang.label, ' bhajans…') : null
           )
@@ -357,11 +141,10 @@
     }
 
     function OutlineItem({ item, onJump, depth = 0 }) {
-      const [open, setOpen] = React.useState(true);
       const hasKids = item.items && item.items.length;
       return React.createElement('div', { style: { marginLeft: depth * 10 } },
         React.createElement('a', { href: '#', onClick: (ev) => { ev.preventDefault(); onJump(); } }, item.title || 'Untitled'),
-        hasKids && open ? item.items.map((child, i) => React.createElement(OutlineItem, { key: i, item: child, onJump: () => onJump(child), depth: depth + 1 })) : null
+        hasKids ? item.items.map((child, i) => React.createElement(OutlineItem, { key: i, item: child, onJump: () => onJump(child), depth: depth + 1 })) : null
       );
     }
 

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bhajan Sandhya • Hindi · Kannada · English</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <style>
+      /* Light theme overrides defaults */
+      :root {
+        --bg: #0c0d0d;
+        --card: #ffffff;
+        --muted: #232427;
+        --text: #e2e2e2;
+        --accent: #16a34a;
+        --accent2: #0284c7;
+        background: linear-gradient(180deg, #f1f5f9, #f8fafc 40%, #f1f5f9);
+        color: var(--text);
+      }
+
+      /* Dark theme */
+      body.light {
+        --bg: #fbfcff;
+        --card: #111827;
+        --muted: #cfd6e1;
+        --text: #040404;
+        --accent: #22c55e;
+        --accent2: #38bdf8;
+      }
+
+
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body,
+    #root {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #ffffff, #ffffff 40%, #d7dae1);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif
+    }
+
+    a {
+      color: inherit
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, .7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #cad4e2
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .brand .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent)
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .tab {
+      padding: 8px 12px;
+      border: 1px solid #e9eaeb;
+      border-radius: 999px;
+      background: #d3d3d3;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: #e0e0e0;
+      border-color: transparent
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      margin-top: 16px
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      .toc {
+        position: relative;
+        top: auto
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #d3d8df;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      overflow: hidden
+    }
+
+    .section-title {
+      font-size: 14px;
+      letter-spacing: .08em;
+      color: #a3a3a3;
+      text-transform: uppercase;
+      margin: 0 0 8px 0
+    }
+
+    .toc {
+      position: sticky;
+      top: 84px;
+      height: calc(100vh - 100px);
+      overflow: auto;
+      padding: 12px
+    }
+
+    .toc a {
+      display: block;
+      padding: 6px 8px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none
+    }
+
+    .toc a:hover {
+      background: #ffffff;
+      color: #e2e8f0
+    }
+
+    .pdfStage {
+      padding: 12px
+    }
+
+    .pageCanvas {
+      display: block;
+      margin: 8px auto;
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+      background: #0a0f1c
+    }
+
+    .topbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      background: #dde2ed;
+      cursor: pointer
+    }
+
+    .btn:hover {
+      border-color: #08090a
+    }
+
+    .btn.primary {
+      background: var(--accent2);
+      color: #eff9ff;
+      border-color: transparent
+    }
+
+    footer {
+      padding: 24px 0;
+      color: #ffffff;
+      text-align: center
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #9ca3af
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <!-- React + PDF.js from CDNs -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    const e = React.createElement;
+    const { useState, useEffect, useRef } = React;
+    const LANGS = [
+      { key: 'english', label: 'English', file: './english.pdf' },
+      { key: 'hindi', label: 'Hindi', file: './hindi.pdf' },
+      { key: 'kannada', label: 'Kannada', file: './kannada.pdf' }
+    ];
+
+    function usePdf(pdfPath) {
+      const [doc, setDoc] = useState(null);
+      const [outline, setOutline] = useState([]);
+      const [loading, setLoading] = useState(true);
+      useEffect(() => {
+        let mounted = true;
+        setLoading(true);
+        const CMAP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/';
+        const CMAP_PACKED = true;
+        pdfjsLib.getDocument({ url: pdfPath, cMapUrl: CMAP_URL, cMapPacked: CMAP_PACKED }).promise.then(async d => {
+          if (!mounted) return;
+          setDoc(d);
+          try {
+            const ol = await d.getOutline();
+            setOutline(ol || []);
+          } catch (err) { console.warn('No outline', err); setOutline([]); }
+          setLoading(false);
+        });
+        return () => { mounted = false; };
+      }, [pdfPath]);
+      return { doc, outline, loading };
+    }
+
+    function App() {
+      const [lang, setLang] = useState(LANGS[0]);
+      const [scale, setScale] = useState(1.2);
+      const stageRef = useRef(null);
+      const { doc, outline, loading } = usePdf(lang.file);
+
+      useEffect(() => {
+        if (!doc) return;
+        stageRef.current.innerHTML = '';
+        (async () => {
+          const count = doc.numPages;
+          for (let n = 1; n <= count; n++) {
+            const page = await doc.getPage(n);
+            const viewport = page.getViewport({ scale });
+            const canvas = document.createElement('canvas');
+            canvas.className = 'pageCanvas';
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext('2d');
+            stageRef.current.appendChild(canvas);
+            await page.render({ canvasContext: ctx, viewport }).promise;
+          }
+        })();
+      }, [doc, scale]);
+
+      const scrollToDest = async (item) => {
+        function findFirstDest(it) {
+          if (!it) return null;
+          if (it.dest) return it.dest;
+          if (it.items && it.items.length) return findFirstDest(it.items[0]);
+          return null;
+        }
+        let dest = item.dest || findFirstDest(item);
+        if (!dest) { return; }
+        try {
+          const destObj = await doc.getDestination(dest);
+          const [ref] = destObj;
+          const pageIndex = await doc.getPageIndex(ref);
+          const canvas = stageRef.current.querySelectorAll('.pageCanvas')[pageIndex];
+          if (canvas) {
+            canvas.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } catch (err) {
+          console.warn('dest error', err);
+        }
+      };
+
+      const downloadCurrent = () => {
+        const a = document.createElement('a');
+        a.href = lang.file;
+        a.download = lang.file;
+        a.click();
+      };
+
+      return e('div', { className: 'container' },
+        e('header', null,
+          e('div', { className: 'topbar container' },
+            e('div', { className: 'brand' },
+              e('div', { className: 'dot' }),
+              e('div', null, e('strong', null, 'Bhajan Sandhya'), ' • ', e('span', { className: 'hint' }, 'Hindi · Kannada · English'))
+            ),
+            e('div', { className: 'controls' },
+              e('div', { className: 'tabs' },
+                LANGS.map(l => e('button', {
+                  key: l.key, className: 'tab' + (l.key === lang.key ? ' active' : ''), onClick: () => setLang(l)
+                }, l.label))
+              ),
+              e('button', { className: 'btn', onClick: () => { document.body.classList.toggle('light') } }, 'Toggle Theme'),
+              e('button', { className: 'btn', onClick: () => setScale(s => Math.max(0.6, +(s - 0.1).toFixed(2))) }, '– Zoom'),
+              e('button', { className: 'btn', onClick: () => setScale(s => Math.min(2.0, +(s + 0.1).toFixed(2))) }, '+ Zoom'),
+              e('button', { className: 'btn primary', onClick: downloadCurrent }, 'Download PDF')
+            )
+          )
+        ),
+        e('div', { className: 'layout' },
+          e('aside', { className: 'card toc' },
+            e('p', { className: 'section-title' }, 'Contents'),
+            outline && outline.length ?
+              outline.map((it, idx) => e(OutlineItem, { key: idx, item: it, onJump: () => scrollToDest(it) }))
+              : e('div', { className: 'hint' }, 'No contents detected in this PDF.')
+          ),
+          e('main', { className: 'card pdfStage', ref: stageRef },
+            loading ? e('div', { style: { padding: '16px' } }, 'Loading ', lang.label, ' bhajans…') : null
+          )
+        ),
+        e('footer', null, 'Made with ❤️ using React + PDF.js • Switch languages with the buttons above')
+      );
+    }
+
+    function OutlineItem({ item, onJump, depth = 0 }) {
+      const hasKids = item.items && item.items.length;
+      return React.createElement('div', { style: { marginLeft: depth * 10 } },
+        React.createElement('a', { href: '#', onClick: (ev) => { ev.preventDefault(); onJump(); } }, item.title || 'Untitled'),
+        hasKids ? item.items.map((child, i) => React.createElement(OutlineItem, { key: i, item: child, onJump: () => onJump(child), depth: depth + 1 })) : null
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+
+</html>
